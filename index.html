@@ -421,9 +421,12 @@ const R = [
  {t:"Frontier Design", by:"Contra Labs", k:"Inspiration", f:"Web", u:"https://contralabs.com/frontierdesign/",
   why:"A look at design at the frontier, to keep fresh ideas coming as the year closes.",
   reto:"Write down three things you want to try as a designer in 2027."},
- ...Array.from({length:7},()=>({t:"Still being stitched", by:"Coming soon", k:"Surprise", f:"Soon", u:"", soon:true,
+ ...Array.from({length:6},()=>({t:"Still being stitched", by:"Coming soon", k:"Surprise", f:"Soon", u:"", soon:true,
   why:"This door is still being embroidered. Come back soon to see what's inside.",
-  reto:"While you wait, revisit one of the earlier doors you liked most."}))
+  reto:"While you wait, revisit one of the earlier doors you liked most."})),
+ {t:"Your principles for 2027", by:"For you", k:"Exercise", f:"One hour", u:"",
+  why:"The last gift is yours: three principles of your own to guide your work next year. Write them down, share them with your team and come back to them when in doubt.",
+  reto:"Write three principles. Each one should help you choose between two options that both seem good."}
 ];
 const WORDS=["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four"];
 const TEX=Array.from({length:24},(_,i)=>[6,11,16,21,24].includes(i+1)?"klein":"linen");
@@ -662,7 +665,7 @@ function openDialog(d){
     ?r.u.map(l=>`<a class="btn onk" href="${l.u}" target="_blank" rel="noopener">${l.n} ↗</a>`).join("")
     :r.u
     ?`<a class="btn onk" href="${r.u}" target="_blank" rel="noopener">Open resource ↗</a><button class="btn ghost-w" id="copy">Copy link</button><span class="mono" style="word-break:break-all">${r.u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"").replace(/\?.*$/,"")}</span>`
-    :`<span class="mono">${r.soon?"Coming soon":"Play it below ↓"}</span>`;
+    :`<span class="mono">${r.soon?"Coming soon":r.k==="Exercise"?"Paper, a pen and a quiet hour":"Play it below ↓"}</span>`;
   const c=$("copy");
   if(c) c.addEventListener("click",()=>{
     const p=navigator.clipboard?.writeText(r.u);
