@@ -325,8 +325,8 @@ body{font-size:18px}
 <div class="wrap">
   <header class="intro">
     <div class="title-row"><h1>Advent Calendar</h1><span class="motifs" id="hMotifs"></span></div>
-    <p class="sub">Design systems, one stitch a day · December 2026</p>
-    <p class="lede">Twenty-four doors for people who build and run design systems. Behind each one is a resource and a challenge worth an hour of your time.</p>
+    <p class="sub">Design inspiration, one stitch a day · December 2026</p>
+    <p class="lede">Twenty-four doors with the tools, games, portfolios and people I keep coming back to as a product designer. Each one comes with a small challenge.</p>
     <div class="bar">
       <div class="group"><span class="mono" id="count">00/24</span><div class="stitches" id="stitches" aria-hidden="true"></div></div>
       <div class="group"><label class="mono" for="preview">Preview</label><button class="switch" id="preview" role="switch" aria-checked="false"></button><button class="btn small" id="reset">Reset</button></div>
@@ -370,78 +370,78 @@ body{font-size:18px}
 
 <script>
 const R = [
- {t:"Dan Mall's writing", by:"Dan Mall", k:"Articles", f:"Free", u:"https://danmall.com/posts/",
-  why:"Strategy rather than components: how to pick pilot projects, earn buy-in and grow a system an organization will actually fund.",
-  reto:"Choose one pilot project that could prove your system's value within a quarter, and write down how you would measure it."},
- {t:"EightShapes", by:"Nathan Curtis", k:"Articles", f:"Free", u:"https://medium.com/eightshapes-llc",
-  why:"The deepest body of writing on running a system: team models, versioning, token taxonomy, component specs and adoption.",
-  reto:"Name your current team model (solitary, centralized or federated) and the one you will need in a year. What has to change to get there?"},
- {t:"Smashing · Design Systems", by:"Smashing Magazine", k:"Articles", f:"Free", u:"https://www.smashingmagazine.com/category/design-systems/",
-  why:"Long-form case studies from teams running systems in production: governance, token migrations, multi-brand theming and documentation.",
-  reto:"Draw where your systems team sits, who it reports to, and which decisions it is not allowed to make."},
- {t:"A Global Design System", by:"Brad Frost", k:"Article", f:"Free", u:"https://bradfrost.com/blog/post/a-global-design-system/",
-  why:"A provocation: why does every company rebuild the same accessible button, and what if the common layer were shared?",
-  reto:"List the components you maintain that are no different from everyone else's. Which would you stop owning tomorrow?"},
- {t:"Open UI", by:"W3C Community Group", k:"Standards", f:"Free", u:"https://open-ui.org",
-  why:"Researches how design systems name and build components so the web platform can standardize them. Where select and popover came from.",
-  reto:"Read one component research page and compare its anatomy and naming with your own spec."},
- {t:"Design Tokens Format", by:"W3C Design Tokens Community Group", k:"Spec", f:"Free", u:"https://www.designtokens.org",
-  why:"The vendor-neutral format for tokens, with types, aliases and groups. The base for token architecture that survives tool changes.",
-  reto:"Sketch a three-tier token architecture (primitive, semantic, component) and decide at which tier theming happens."},
- {t:"Style Dictionary", by:"Amazon", k:"Tool", f:"Open source", u:"https://styledictionary.com",
-  why:"Transforms one token source into every platform format. The backbone of most multi-brand, multi-platform pipelines.",
-  reto:"Map how a single token change reaches web, iOS and Android today, and who approves it at each step."},
- {t:"Material 3 Design Tokens", by:"Google", k:"Reference", f:"Free", u:"https://m3.material.io/foundations/design-tokens/overview",
-  why:"A public, large-scale example of reference, system and component token tiers, and how dynamic color flows through them.",
-  reto:"Compare M3's tier naming with yours and find one place where your naming is ambiguous."},
- {t:"Reimagining Design Systems at Spotify", by:"Spotify Design", k:"Case study", f:"Free", u:"https://spotify.design/article/reimagining-design-systems-at-spotify",
-  why:"How Spotify moved from one monolithic system to a family of systems with a shared foundation. A model for multi-product companies.",
-  reto:"Draw the line between what must be global in your system and what local teams should own."},
- {t:"Semantic Versioning", by:"semver.org", k:"Spec", f:"Free", u:"https://semver.org",
-  why:"Engineers version code with it. Few design teams have defined what a breaking change means for design.",
-  reto:"Write your rules: is a visual change breaking? A token rename? A new required prop? Agree them with engineering."},
- {t:"Changesets", by:"Changesets", k:"Tool", f:"Open source", u:"https://github.com/changesets/changesets",
-  why:"Manages versions and changelogs in monorepos. Worth knowing because release notes are a large part of how adopters experience your system.",
-  reto:"Draft a release note template that works for both designers and engineers, including migration steps."},
- {t:"Leonardo", by:"Adobe", k:"Tool", f:"Open source", u:"https://leonardocolor.io",
-  why:"Generates color scales from target contrast ratios instead of fixed values, so themes and modes stay accessible by construction.",
-  reto:"Warm up your eye with the color recall game below. Then try defining one of your scales by contrast ratio instead of hex steps."},
- {t:"ARIA Authoring Practices Guide", by:"W3C WAI", k:"Reference", f:"Free", u:"https://www.w3.org/WAI/ARIA/apg/",
-  why:"The reference for keyboard and screen reader behavior of complex widgets. Specs that skip it ship inaccessible components at scale.",
-  reto:"Compare the keyboard model of your most complex component (combobox, menu, grid) with the APG pattern."},
- {t:"React Aria", by:"Adobe", k:"Library", f:"Open source", u:"https://react-spectrum.adobe.com/react-aria/",
-  why:"Separates behavior, accessibility and internationalization from styling. A clear model of what a component really has to do.",
-  reto:"List the behaviors your components get wrong in right-to-left layouts, with zoom, or on touch screens."},
- {t:"Chromatic", by:"Chromatic", k:"Tool", f:"Freemium", u:"https://www.chromatic.com",
-  why:"Visual regression testing and review on top of Storybook. Turns every unintended visual change into a decision someone has to approve.",
-  reto:"Decide who must approve a visual diff in your system, and how fast, before it becomes a bottleneck."},
- {t:"Omlet", by:"Omlet", k:"Tool", f:"Freemium", u:"https://omlet.dev",
-  why:"Measures real component usage in code: adoption, detached copies and local overrides. Evidence you can take to leadership.",
-  reto:"Pick three adoption metrics you would report each quarter. Number of components is not allowed."},
- {t:"Config talks", by:"Figma", k:"Talks", f:"Free", u:"https://www.youtube.com/@Figma",
-  why:"Talks from teams running systems at scale, from token architecture to variables, Code Connect and governance across large organizations.",
-  reto:"Watch one talk about scaling a system and bring three takeaways to your next team meeting."},
- {t:"GOV.UK Contribution Model", by:"Government Digital Service", k:"Process", f:"Free", u:"https://design-system.service.gov.uk/community/",
-  why:"A public, well-documented process for proposing, reviewing and publishing new components, with explicit criteria at each stage.",
-  reto:"Write the criteria a component must meet before it enters your system."},
- {t:"Carbon", by:"IBM", k:"System", f:"Open source", u:"https://carbondesignsystem.com",
-  why:"A mature open-source system serving many products. Look at how it lets teams extend it without forking.",
-  reto:"Define how a product team should extend your system: what they can override, what they cannot, and how they tell you."},
- {t:"Big Medium", by:"Josh Clark & team", k:"Articles", f:"Free", u:"https://bigmedium.com",
-  why:"Writing on design systems and AI: what systems need to look like when machines generate interfaces with them.",
-  reto:"List what an AI assistant would need from your documentation to build correct UI with your system. What is missing?"},
- {t:"Design Minis · 3D", by:"Design Minis", k:"Tools", f:"Web", u:"https://www.designminis.com/?category=3D",
-  why:"A break from governance and tokens: a collection of small, single-purpose design tools gathered in one place. Today's door opens on the 3D category.",
-  reto:"Use one of the 3D tools to make a small visual for your system: a cover for the next release notes, a docs header or an icon for your component library."},
- {t:"Component Encyclopedia", by:"Storybook", k:"Archive", f:"Free", u:"https://storybook.js.org/showcase",
-  why:"Hundreds of public Storybooks from real companies. The closest thing to looking inside other teams' component libraries.",
-  reto:"Open three public Storybooks and compare how they document props, states and deprecations with how you do it."},
- {t:"Fluent 2", by:"Microsoft", k:"System", f:"Free", u:"https://fluent2.microsoft.design",
-  why:"One system across web, Windows, iOS and Android. A useful study in keeping a shared core while respecting each platform.",
-  reto:"Decide which of your components must be identical across platforms and which should adapt, and document why."},
- {t:"Your system strategy for 2027", by:"For you", k:"Exercise", f:"One hour", u:"",
-  why:"The last gift is yours: a one-page strategy for your system next year. Principles, one big bet, one thing to stop doing and how you will know it worked.",
-  reto:"Write three principles, one bet, one thing you'll stop and one success metric. Share it with your team in January."}
+ {t:"Gacha Message", by:"gacha-message.vercel.app", k:"AI inspo", f:"Web", u:"https://gacha-message.vercel.app/",
+  why:"For the days you feel like making something with AI. A small, playful web experiment that proves one idea done with care is enough.",
+  reto:"Build a one-screen toy with AI in under an hour: one interaction, one surprise."},
+ {t:"WigglyPaint", by:"Internet Janitor", k:"AI inspo", f:"Web", u:"https://wigglypaint.com/",
+  why:"A drawing toy where every line wiggles. Pure joy, and a reminder that constraints make tools memorable.",
+  reto:"Draw a tiny self-portrait or your favourite icon in it and send it to someone."},
+ {t:"Open When Letters", by:"openwhenletters.app", k:"AI inspo", f:"Web", u:"https://openwhenletters.app/",
+  why:"Inspiration for small, emotional products: the kind of idea that matters to a few people a lot.",
+  reto:"Write down three tiny product ideas for someone you love. Pick one to prototype."},
+ {t:"My Sketchbooth", by:"mysketchbooth.com", k:"AI inspo", f:"Web", u:"https://mysketchbooth.com/",
+  why:"Another favourite for when you want to create something fun. Playful, personal and easy to share.",
+  reto:"Note what makes it feel playful: copy, motion, sound or interaction. Steal one idea for your next project."},
+ {t:"People to follow · I", by:"LinkedIn", k:"People", f:"LinkedIn", u:[{n:"dsanp",u:"https://www.linkedin.com/in/dsanp/"},{n:"Marta Conde",u:"https://www.linkedin.com/in/martacondedesign/"}],
+  why:"Profiles that consistently share interesting design content. Worth a follow to keep your feed useful.",
+  reto:"Follow both and save one post that changes how you think about your work."},
+ {t:"People to follow · II", by:"LinkedIn", k:"People", f:"LinkedIn", u:[{n:"Cristian Morales Achiardi",u:"https://www.linkedin.com/in/cristian-morales-achiardi/"},{n:"Raúl Marín Calleja",u:"https://www.linkedin.com/in/raulmarincalleja/"}],
+  why:"Two more profiles with design content worth reading regularly.",
+  reto:"Comment something thoughtful on one of their posts. Good feeds are built by conversation."},
+ {t:"Color recall", by:"This calendar", k:"Game", f:"Plays here", u:"",
+  why:"How good is your color memory? See a color for three seconds, then rebuild it from memory with hue, saturation and brightness.",
+  reto:"Play five rounds and beat 35 out of 50. Then come back tomorrow and beat your own score."},
+ {t:"ryOS", by:"Ryo Lu", k:"Portfolio", f:"Web", u:"https://os.ryo.lu/",
+  why:"One of my favourite portfolios: a personal site built as an operating system in the browser. Proof that a portfolio can be a product.",
+  reto:"Sketch your portfolio as a metaphor that isn't a website: an object, a place or a tool."},
+ {t:"Arun NM", by:"Arun NM", k:"Portfolio", f:"Web", u:"https://www.arunnm.com/",
+  why:"Another portfolio I keep coming back to. Look at how the work is framed, not only how it looks.",
+  reto:"Rewrite the intro of one of your case studies in three sentences: problem, decision, result."},
+ {t:"Atlassian Design System", by:"Atlassian", k:"Design system", f:"Web", u:"https://atlassian.design",
+  why:"The design system I check most often. Clear foundations for tokens, spacing and elevation, and components that are well documented.",
+  reto:"Pick one component you designed recently and compare it with Atlassian's version. What would you change?"},
+ {t:"Corner Radii", by:"corner-radii.xyz", k:"Tool", f:"Web", u:"https://corner-radii.xyz/",
+  why:"A small site all about corner radii. The kind of detail that separates good UI from great UI.",
+  reto:"Audit the radii in your product. How many different values are there, and do nested corners match?"},
+ {t:"Bencho", by:"bencho.dev", k:"Creative web", f:"Web", u:"https://bencho.dev/",
+  why:"A site I love for its craft. Worth opening on desktop and taking your time with.",
+  reto:"Find one interaction you'd like to recreate and break down how it works."},
+ {t:"Image to ASCII", by:"imagetoascii.art", k:"Tool", f:"Web", u:"https://imagetoascii.art/",
+  why:"Turns images into ASCII art. Simple, nerdy and perfect for slides, stickers or a portfolio easter egg.",
+  reto:"Turn your profile photo into ASCII and use it somewhere unexpected."},
+ {t:"Design Minis · 3D", by:"Design Minis", k:"Tools", f:"Web", u:"https://www.designminis.com/category/3d",
+  why:"A collection of small, single-purpose design tools gathered in one place. Today's door opens on the 3D category.",
+  reto:"Make a small 3D visual with one of the tools: a cover, a header or an icon."},
+ {t:"Codédex", by:"Codédex", k:"Learn to code", f:"Web", u:"https://www.codedex.io/home",
+  why:"Learn to program as if it were a game. A friendly way for designers to get comfortable with code.",
+  reto:"Complete the first lesson of any course. Fifteen minutes is enough."},
+ {t:"CheckiO", by:"CheckiO", k:"Learn to code", f:"Web", u:"https://checkio.org/",
+  why:"Coding games and puzzles to practise programming while having fun.",
+  reto:"Solve one puzzle today, even the easiest one."},
+ {t:"Type Garden", by:"type-garden.vercel.app", k:"Creative web", f:"Web", u:"https://type-garden.vercel.app/",
+  why:"A typographic playground to get lost in for a while. Great for reconnecting with type as a material.",
+  reto:"Make one composition and save it as your wallpaper for the rest of December."},
+ {t:"Ladybug", by:"theladybug.app", k:"Project", f:"Web", u:"https://app.theladybug.app/home/",
+  why:"A project worth exploring for how it feels to use, from first screen to details.",
+  reto:"Go through its onboarding and note three decisions you'd copy."},
+ {t:"Meshtimes", by:"YouTube", k:"Video", f:"YouTube", u:"https://www.youtube.com/results?search_query=meshtimes",
+  why:"A YouTube channel I recommend. Perfect for a cosy December evening.",
+  reto:"Watch one video and write down one idea you can use at work next week."},
+ {t:"Pear", by:"pear.no", k:"Creative web", f:"Web", u:"https://pear.no/",
+  why:"One of the most creative websites I know. Look at how it uses layout, motion and type to say who they are.",
+  reto:"Take a screenshot of the moment that surprised you most and explain why it works."},
+ {t:"GeoKash", by:"geokash.com", k:"Project", f:"Web", u:"https://geokash.com/",
+  why:"A project that inspires me. A good reminder of how far a clear idea and good execution can go.",
+  reto:"Write down what you think the core idea of the product is in one sentence."},
+ {t:"Queens Journal", by:"queensjournal.app", k:"Project", f:"Web", u:"https://queensjournal.app/",
+  why:"Another project I find inspiring. Look at the details: brand, tone and how it talks to its users.",
+  reto:"Describe its personality in three words, then do the same for your own product."},
+ {t:"Managing icon component sizes", by:"Alice Packard", k:"Article", f:"Web", u:"https://www.alicepackarddesign.com/blog/managing-icon-component-sizes",
+  why:"A practical article on how to handle icon component sizes in Figma. The kind of detail that keeps a library clean.",
+  reto:"Review how your icon components handle sizes and fix one inconsistency."},
+ {t:"Frontier Design", by:"Contra Labs", k:"Inspiration", f:"Web", u:"https://contralabs.com/frontierdesign/",
+  why:"The last door looks ahead: a look at design at the frontier, for starting the new year with fresh ideas.",
+  reto:"Write down three things you want to try as a designer in 2027."}
 ];
 const WORDS=["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four"];
 const TEX=Array.from({length:24},(_,i)=>[6,11,16,21,24].includes(i+1)?"klein":"linen");
@@ -461,7 +461,7 @@ function dots(name,cls="motif"){
   g.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==="1")c+=`<circle cx="${x+.5}" cy="${y+.5}" r=".36"/>`}));
   return `<svg class="${cls}" viewBox="0 0 ${g[0].length} ${g.length}" fill="currentColor" aria-hidden="true">${c}</svg>`;
 }
-const DOOR_MOTIF={3:"heart",6:"spark",9:"tulip",11:"key",12:"flower",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
+const DOOR_MOTIF={3:"heart",6:"spark",9:"tulip",11:"key",7:"flower",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
 /* 5x7 cross-stitch digits */
 const GLYPH={
  "0":["01110","10001","10011","10101","11001","10001","01110"],
@@ -591,7 +591,7 @@ function burst(el){
 
 
 /* ---------- Color memory game ---------- */
-const GAME_DAY=12, ROUNDS=5, MEMO=3;
+const GAME_DAY=7, ROUNDS=5, MEMO=3;
 const G={round:0,scores:[],target:null,guess:{h:180,s:50,b:70},timer:null};
 function hsb2rgb(h,s,b){s/=100;b/=100;const k=n=>(n+h/60)%6,f=n=>b*(1-s*Math.max(0,Math.min(k(n),4-k(n),1)));return[f(5),f(3),f(1)].map(v=>Math.round(v*255))}
 const css=c=>{const[r,g,b]=hsb2rgb(c.h,c.s,c.b);return`rgb(${r},${g},${b})`};
@@ -676,9 +676,11 @@ function openDialog(d){
   $("dSpecs").innerHTML=[["Type",r.k],["By",r.by],["Format",r.f],["Date",`Dec ${d}, ${YEAR}`]]
     .map(([k,v])=>`<div class="row"><span class="mono">${k}</span><span class="val">${v}</span></div>`).join("");
   const act=$("dActions");
-  act.innerHTML=r.u
-    ?`<a class="btn onk" href="${r.u}" target="_blank" rel="noopener">Open resource ↗</a><button class="btn ghost-w" id="copy">Copy link</button><span class="mono" style="word-break:break-all">${r.u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")}</span>`
-    :`<span class="mono">${r.k==="Exercise"?"Paper, a pen and a quiet hour":"Find it at your local bookshop or library"}</span>`;
+  act.innerHTML=Array.isArray(r.u)
+    ?r.u.map(l=>`<a class="btn onk" href="${l.u}" target="_blank" rel="noopener">${l.n} ↗</a>`).join("")
+    :r.u
+    ?`<a class="btn onk" href="${r.u}" target="_blank" rel="noopener">Open resource ↗</a><button class="btn ghost-w" id="copy">Copy link</button><span class="mono" style="word-break:break-all">${r.u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"").replace(/\?.*$/,"")}</span>`
+    :`<span class="mono">Play it below ↓</span>`;
   const c=$("copy");
   if(c) c.addEventListener("click",()=>{
     const p=navigator.clipboard?.writeText(r.u);
