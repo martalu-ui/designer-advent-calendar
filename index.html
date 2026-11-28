@@ -318,6 +318,28 @@ body{font-size:18px}
 .intro .lede,.g-msg,#status{font-size:17px}
 .specs .row .val{font-size:16px}
 @media (max-width:640px){.inside .ttl{display:none}}
+
+/* ---------- Token naming game (day 18) ---------- */
+.t-q{font-size:21px;line-height:1.3;margin:0;color:var(--ink);text-wrap:balance}
+.t-token{display:inline-block;font-family:var(--f-mono);font-size:18px;color:var(--klein);background:var(--sky);padding:10px 16px;border-radius:6px;border:1.5px dashed var(--klein)}
+.t-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t-opt{font-family:var(--f-mono);font-size:13.5px;text-align:left;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(40,57,244,.35);background:#fff;color:var(--ink);cursor:pointer;word-break:break-word}
+.t-opt:hover:not(:disabled){border-color:var(--klein);background:var(--sky)}
+.t-opt:disabled{cursor:default}
+.t-opt.right{border-color:var(--klein);background:var(--klein);color:#fff}
+.t-opt.wrong{border-color:var(--pink);background:#fde7f1;color:var(--ink);text-decoration:line-through}
+.t-why{margin:0;font-size:16.5px;color:var(--muted)}
+.t-why b{font-weight:400;color:var(--klein)}
+.t-preview{position:relative;background:var(--linen);border-radius:8px;padding:22px;display:grid;place-items:center;min-height:150px;box-shadow:inset 0 0 0 1px rgba(40,57,244,.15)}
+.t-preview .hl{outline:2px dashed var(--pink);outline-offset:4px;border-radius:4px}
+.mini{font-family:var(--f-serif);font-size:15px;color:#1d1f2b}
+.mini-field{display:grid;gap:6px;width:min(260px,100%)}
+.mini-field .in{border:1.5px solid #c9ccd6;border-radius:6px;padding:8px 10px;background:#fff;color:#888}
+.mini-card{background:#fff;border-radius:10px;padding:16px;width:min(260px,100%);box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
+.mini-btn{background:#1f3ad6;color:#fff;border-radius:6px;padding:9px 16px;display:inline-block}
+.mini-list{background:#fff;border-radius:8px;width:min(260px,100%);overflow:hidden}
+.mini-list div{padding:10px 12px}
+@media (max-width:640px){.t-opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,6 +380,7 @@ body{font-size:18px}
       <p class="h"><span id="retoMotif"></span>Today's challenge</p>
       <p id="dReto"></p>
       <div class="game" id="game" hidden></div>
+      <div class="game" id="tgame" hidden></div>
     </div>
     <div class="nav">
       <button class="btn small" id="prev">← Previous day</button>
@@ -421,7 +444,10 @@ const R = [
  {t:"Frontier Design", by:"Contra Labs", k:"Inspiration", f:"Web", u:"https://contralabs.com/frontierdesign/",
   why:"A look at design at the frontier, to keep fresh ideas coming as the year closes.",
   reto:"Write down three things you want to try as a designer in 2027."},
- ...Array.from({length:6},()=>({t:"Still being stitched", by:"Coming soon", k:"Surprise", f:"Soon", u:"", soon:true,
+ {t:"Name that token", by:"This calendar", k:"Game", f:"Plays here", u:"",
+  why:"Primitive tokens say what a value is (blue-500). Semantic tokens say what it's for (color.text.danger). Ten quick rounds to train your eye for naming that scales.",
+  reto:"Score 8 out of 10. Then open your own library and rename one token that wouldn't pass this game."},
+ ...Array.from({length:5},()=>({t:"Still being stitched", by:"Coming soon", k:"Surprise", f:"Soon", u:"", soon:true,
   why:"This door is still being embroidered. Come back soon to see what's inside.",
   reto:"While you wait, revisit one of the earlier doors you liked most."})),
  {t:"Your principles for 2027", by:"For you", k:"Exercise", f:"One hour", u:"",
@@ -446,7 +472,7 @@ function dots(name,cls="motif"){
   g.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==="1")c+=`<circle cx="${x+.5}" cy="${y+.5}" r=".36"/>`}));
   return `<svg class="${cls}" viewBox="0 0 ${g[0].length} ${g.length}" fill="currentColor" aria-hidden="true">${c}</svg>`;
 }
-const DOOR_MOTIF={6:"spark",9:"tulip",11:"key",3:"flower",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
+const DOOR_MOTIF={6:"spark",9:"tulip",11:"key",3:"flower",18:"key",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
 /* 5x7 cross-stitch digits */
 const GLYPH={
  "0":["01110","10001","10011","10101","11001","10001","01110"],
@@ -649,6 +675,89 @@ function gFinal(){
   $("gAgain").onclick=()=>{G.scores=[];gMemo()};
 }
 
+
+/* ---------- Token naming game ---------- */
+const TOKEN_DAY=18, T_ROUNDS=10;
+const TQ={
+ classify:[
+  ["blue-500","Primitive","It names the raw value: a hue and a step on its scale. Nothing about where it's used."],
+  ["color.text.danger","Semantic","It names a purpose: text that signals danger. Its value can change without renaming it."],
+  ["neutral-100","Primitive","A step on the neutral scale. It describes the color, not its job."],
+  ["color.bg.surface-raised","Semantic","Category, property and role: a background for raised surfaces like cards and menus."],
+  ["space-16","Primitive","A raw spacing value. Semantic spacing would say where it applies, like space.inset.md."],
+  ["space.inset.md","Semantic","It names a use: medium padding inside a container."],
+  ["radius-8","Primitive","A raw radius value. A semantic version would be radius.control or radius.card."],
+  ["color.border.focus","Semantic","It describes a job: the border shown when an element has keyboard focus."],
+  ["pink-300","Primitive","Hue plus step. Use it to build semantic tokens, not directly in components."],
+  ["color.icon.success","Semantic","An icon that communicates success. Pointing it at green-600 is a decision you can change later."]
+ ],
+ pick:[
+  {ctx:"error",q:"Which name fits the red helper text under this field?",a:"color.text.danger",o:["red-600","color.red","errorTextRed"],why:"Semantic names follow category.property.role. A primitive like red-600 hard-codes the hue, so a rebrand or dark mode breaks it."},
+  {ctx:"card",q:"Which name fits the background of this card?",a:"color.bg.surface",o:["white","neutral-0","color.card.white"],why:"Name the role, not the value. In dark mode the surface won't be white, but color.bg.surface still makes sense."},
+  {ctx:"button",q:"Which name fits this primary button's background on hover?",a:"color.bg.brand.hover",o:["blue-700","color.hover.blue","buttonBlueDark"],why:"State goes last: category, property, role, state. That keeps rest, hover and pressed next to each other in your library."},
+  {ctx:"focus",q:"Which name fits the ring around this focused field?",a:"color.border.focus",o:["blue-400","focusBlue","color.outline.blue.light"],why:"It's a border with a focus role. Avoid colors and adjectives like blue or light in semantic names."},
+  {ctx:"disabled",q:"Which name fits the text of this disabled button?",a:"color.text.disabled",o:["gray-400","color.grey.light","textDisabledGray"],why:"Disabled is a role every component shares, so one semantic token keeps them consistent."},
+  {ctx:"divider",q:"Which name fits the line between these list items?",a:"color.border.subtle",o:["neutral-200","lineColor","color.gray.200.border"],why:"Subtle describes emphasis, not color. It pairs naturally with color.border.default and color.border.strong."}
+ ],
+ odd:[
+  {q:"Which of these breaks the naming convention?",a:"color.blueText",o:["color.text.primary","color.text.secondary","color.text.inverse"],why:"It mixes a hue into a semantic name and skips the property level. The others follow color.text.role."},
+  {q:"Which step doesn't belong in this primitive scale?",a:"blue-medium",o:["blue-100","blue-200","blue-400"],why:"Primitive scales need a consistent, sortable step. Mixing numbers and words makes the scale impossible to extend."},
+  {q:"Which spacing token is named inconsistently?",a:"space.inset.big",o:["space.inset.sm","space.inset.md","space.inset.lg"],why:"T-shirt sizes only work if you use them everywhere. Big breaks the sm, md, lg pattern."},
+  {q:"Which of these should not be a semantic token?",a:"color.bg.purple",o:["color.bg.canvas","color.bg.surface","color.bg.overlay"],why:"Purple is a value, not a role. If the brand changes, this name becomes a lie."}
+ ]
+};
+const T={i:0,score:0,qs:[]};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function miniPreview(ctx){
+  const P={
+   error:`<div class="mini mini-field"><span>Email</span><span class="in" style="border-color:#d92d20">ana@</span><span class="hl" style="color:#d92d20;font-size:13px">Enter a valid email address</span></div>`,
+   card:`<div class="mini" style="background:#eef0f6;padding:18px;border-radius:8px"><div class="mini-card hl"><b style="font-weight:400">Monthly report</b><div style="color:#666;font-size:13px;margin-top:4px">Updated 2 hours ago</div></div></div>`,
+   button:`<div class="mini"><span class="mini-btn hl" style="background:#162ba8">Save changes</span><div style="font-family:var(--f-mono);font-size:10px;color:#888;margin-top:8px;text-align:center">:HOVER</div></div>`,
+   focus:`<div class="mini mini-field"><span>Name</span><span class="in hl" style="border-color:#4d7cfe;box-shadow:0 0 0 3px rgba(77,124,254,.35);outline:none;color:#1d1f2b">Marta|</span></div>`,
+   disabled:`<div class="mini"><span class="mini-btn" style="background:#e6e7ec;color:#9a9ca6"><span class="hl">Continue</span></span></div>`,
+   divider:`<div class="mini mini-list"><div>Notifications</div><div class="hl" style="border-top:1px solid #e3e5ea;padding:0;margin:0 12px"></div><div>Privacy</div><div style="border-top:1px solid #e3e5ea;padding:0;margin:0 12px"></div><div>Billing</div></div>`
+  };
+  return `<div class="t-preview">${P[ctx]}</div>`;
+}
+function tIntro(){
+  const b=store.get("adv-token-best",null);
+  $("tgame").innerHTML=`<div class="g-top"><span class="mono">Name that token · ${T_ROUNDS} rounds</span>${b!=null?`<span class="mono">Best ${b}/${T_ROUNDS}</span>`:""}</div>
+   <p class="g-msg">Three kinds of rounds: tell primitives from semantics, pick the best name for a piece of UI, and spot the token that breaks the convention. Semantic names here follow <b style="font-weight:400;color:var(--klein)">category.property.role.state</b>.</p>
+   <div class="g-actions"><button class="btn solid" id="tStart">Start game</button></div>`;
+  $("tStart").onclick=tStart;
+}
+function tStart(){
+  const c=shuf(TQ.classify).slice(0,4).map(x=>({type:"classify",tok:x[0],a:x[1],o:["Primitive","Semantic"],why:x[2]}));
+  const p=shuf(TQ.pick).slice(0,4).map(x=>({type:"pick",...x,o:shuf([x.a,...x.o])}));
+  const o=shuf(TQ.odd).slice(0,2).map(x=>({type:"odd",...x,o:shuf([x.a,...x.o])}));
+  T.qs=shuf([...c,...p,...o]);T.i=0;T.score=0;tRound();
+}
+function tPips(){return`<span class="pips">${Array.from({length:T_ROUNDS},(_,i)=>`<i class="${i<T.i?"done":""}"></i>`).join("")}</span>`}
+function tRound(){
+  const q=T.qs[T.i];
+  const head=q.type==="classify"?`<p class="t-q">Is this token primitive or semantic?</p><div><span class="t-token">${q.tok}</span></div>`
+    :q.type==="pick"?`<p class="t-q">${q.q}</p>${miniPreview(q.ctx)}`
+    :`<p class="t-q">${q.q}</p>`;
+  $("tgame").innerHTML=`<div class="g-top"><span class="mono">Round ${T.i+1} of ${T_ROUNDS} · score ${T.score}</span>${tPips()}</div>
+   ${head}<div class="t-opts">${q.o.map((v,i)=>`<button class="t-opt" data-i="${i}">${v}</button>`).join("")}</div><div id="tFb"></div>`;
+  $("tgame").querySelectorAll(".t-opt").forEach(b=>b.onclick=()=>tAnswer(b));
+}
+function tAnswer(btn){
+  const q=T.qs[T.i],ok=btn.textContent===q.a;if(ok)T.score++;
+  $("tgame").querySelectorAll(".t-opt").forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add("right");else if(b===btn)b.classList.add("wrong")});
+  const last=T.i===T_ROUNDS-1;
+  $("tFb").innerHTML=`<div class="g-actions" style="margin-top:4px;align-items:flex-start;flex-direction:column;gap:10px"><p class="t-why"><b>${ok?"Spot on.":"Not quite."}</b> ${q.why}</p><button class="btn solid" id="tNext">${last?"See final score":"Next round"}</button></div>`;
+  $("tNext").onclick=()=>{T.i++;last?tFinal():tRound()};
+}
+function tFinal(){
+  const b=store.get("adv-token-best",null),rec=b==null||T.score>b;if(rec)store.set("adv-token-best",T.score);
+  const v=T.score>=9?"You could run the token review at your company.":T.score>=7?"Solid naming instincts.":T.score>=5?"Getting there. Primitive says what, semantic says why.":"Tricky, right? Read the explanations and try again.";
+  $("tgame").innerHTML=`<div class="g-top"><span class="mono">Final score</span>${tPips()}</div><span class="g-score">${T.score} / ${T_ROUNDS}</span>
+   <p class="g-msg">${v}${rec?" That's your best score so far.":` Your best is ${b}.`}</p>
+   <div class="g-actions"><button class="btn solid" id="tAgain">Play again</button></div>`;
+  $("tAgain").onclick=tStart;
+}
+
 let cur=1;
 function openDialog(d){
   cur=d;const r=R[d-1];
@@ -658,6 +767,7 @@ function openDialog(d){
   $("dWhy").textContent=r.why;
   $("dReto").textContent=r.reto;
   $("game").hidden=d!==GAME_DAY; if(d===GAME_DAY) gIntro(); else clearInterval(G.timer);
+  $("tgame").hidden=d!==TOKEN_DAY; if(d===TOKEN_DAY) tIntro();
   $("dSpecs").innerHTML=[["Type",r.k],["By",r.by],["Format",r.f],["Date",`Dec ${d}, ${YEAR}`]]
     .map(([k,v])=>`<div class="row"><span class="mono">${k}</span><span class="val">${v}</span></div>`).join("");
   const act=$("dActions");
