@@ -370,35 +370,20 @@ body{font-size:18px}
 
 <script>
 const R = [
- {t:"Gacha Message", by:"gacha-message.vercel.app", k:"AI inspo", f:"Web", u:"https://gacha-message.vercel.app/",
-  why:"For the days you feel like making something with AI. A small, playful web experiment that proves one idea done with care is enough.",
-  reto:"Build a one-screen toy with AI in under an hour: one interaction, one surprise."},
- {t:"WigglyPaint", by:"Internet Janitor", k:"AI inspo", f:"Web", u:"https://wigglypaint.com/",
-  why:"A drawing toy where every line wiggles. Pure joy, and a reminder that constraints make tools memorable.",
-  reto:"Draw a tiny self-portrait or your favourite icon in it and send it to someone."},
- {t:"Open When Letters", by:"openwhenletters.app", k:"AI inspo", f:"Web", u:"https://openwhenletters.app/",
-  why:"Inspiration for small, emotional products: the kind of idea that matters to a few people a lot.",
-  reto:"Write down three tiny product ideas for someone you love. Pick one to prototype."},
- {t:"My Sketchbooth", by:"mysketchbooth.com", k:"AI inspo", f:"Web", u:"https://mysketchbooth.com/",
-  why:"Another favourite for when you want to create something fun. Playful, personal and easy to share.",
-  reto:"Note what makes it feel playful: copy, motion, sound or interaction. Steal one idea for your next project."},
- {t:"People to follow · I", by:"LinkedIn", k:"People", f:"LinkedIn", u:[{n:"dsanp",u:"https://www.linkedin.com/in/dsanp/"},{n:"Marta Conde",u:"https://www.linkedin.com/in/martacondedesign/"}],
-  why:"Profiles that consistently share interesting design content. Worth a follow to keep your feed useful.",
-  reto:"Follow both and save one post that changes how you think about your work."},
- {t:"People to follow · II", by:"LinkedIn", k:"People", f:"LinkedIn", u:[{n:"Cristian Morales Achiardi",u:"https://www.linkedin.com/in/cristian-morales-achiardi/"},{n:"Raúl Marín Calleja",u:"https://www.linkedin.com/in/raulmarincalleja/"}],
-  why:"Two more profiles with design content worth reading regularly.",
-  reto:"Comment something thoughtful on one of their posts. Good feeds are built by conversation."},
+ {t:"Make something with AI", by:"Various makers", k:"AI inspo", f:"Web", u:[{n:"Gacha Message",u:"https://gacha-message.vercel.app/"},{n:"WigglyPaint",u:"https://wigglypaint.com/"},{n:"Open When Letters",u:"https://openwhenletters.app/"},{n:"My Sketchbooth",u:"https://mysketchbooth.com/"}],
+  why:"My go-to inspiration for the days I feel like building something with AI. Four small, playful web projects that prove one idea done with care is enough.",
+  reto:"Open all four, pick the one you like most and build your own tiny one-screen toy with AI in under an hour."},
+ {t:"People to follow", by:"LinkedIn", k:"People", f:"LinkedIn", u:[{n:"dsanp",u:"https://www.linkedin.com/in/dsanp/"},{n:"Marta Conde",u:"https://www.linkedin.com/in/martacondedesign/"},{n:"Cristian Morales Achiardi",u:"https://www.linkedin.com/in/cristian-morales-achiardi/"},{n:"Raúl Marín Calleja",u:"https://www.linkedin.com/in/raulmarincalleja/"}],
+  why:"Four profiles that consistently share interesting design content. Follow them and your feed gets a lot more useful.",
+  reto:"Follow all four and save one post that changes how you think about your work."},
  {t:"Color recall", by:"This calendar", k:"Game", f:"Plays here", u:"",
   why:"How good is your color memory? See a color for three seconds, then rebuild it from memory with hue, saturation and brightness.",
   reto:"Play five rounds and beat 35 out of 50. Then come back tomorrow and beat your own score."},
- {t:"ryOS", by:"Ryo Lu", k:"Portfolio", f:"Web", u:"https://os.ryo.lu/",
-  why:"One of my favourite portfolios: a personal site built as an operating system in the browser. Proof that a portfolio can be a product.",
+ {t:"Favourite portfolios", by:"Ryo Lu & Arun NM", k:"Portfolios", f:"Web", u:[{n:"ryOS · Ryo Lu",u:"https://os.ryo.lu/"},{n:"Arun NM",u:"https://www.arunnm.com/"}],
+  why:"The two portfolios I've liked most. Look at how each one frames the work, not only how it looks.",
   reto:"Sketch your portfolio as a metaphor that isn't a website: an object, a place or a tool."},
- {t:"Arun NM", by:"Arun NM", k:"Portfolio", f:"Web", u:"https://www.arunnm.com/",
-  why:"Another portfolio I keep coming back to. Look at how the work is framed, not only how it looks.",
-  reto:"Rewrite the intro of one of your case studies in three sentences: problem, decision, result."},
  {t:"Atlassian Design System", by:"Atlassian", k:"Design system", f:"Web", u:"https://atlassian.design",
-  why:"The design system I check most often. Clear foundations for tokens, spacing and elevation, and components that are well documented.",
+  why:"The design system I check most often. Clear foundations for tokens, spacing and elevation, and well-documented components.",
   reto:"Pick one component you designed recently and compare it with Atlassian's version. What would you change?"},
  {t:"Corner Radii", by:"corner-radii.xyz", k:"Tool", f:"Web", u:"https://corner-radii.xyz/",
   why:"A small site all about corner radii. The kind of detail that separates good UI from great UI.",
@@ -412,36 +397,33 @@ const R = [
  {t:"Design Minis · 3D", by:"Design Minis", k:"Tools", f:"Web", u:"https://www.designminis.com/category/3d",
   why:"A collection of small, single-purpose design tools gathered in one place. Today's door opens on the 3D category.",
   reto:"Make a small 3D visual with one of the tools: a cover, a header or an icon."},
- {t:"Codédex", by:"Codédex", k:"Learn to code", f:"Web", u:"https://www.codedex.io/home",
-  why:"Learn to program as if it were a game. A friendly way for designers to get comfortable with code.",
-  reto:"Complete the first lesson of any course. Fifteen minutes is enough."},
- {t:"CheckiO", by:"CheckiO", k:"Learn to code", f:"Web", u:"https://checkio.org/",
-  why:"Coding games and puzzles to practise programming while having fun.",
-  reto:"Solve one puzzle today, even the easiest one."},
+ {t:"Learn to code by playing", by:"Codédex & CheckiO", k:"Learn to code", f:"Web", u:[{n:"Codédex",u:"https://www.codedex.io/home"},{n:"CheckiO",u:"https://checkio.org/"}],
+  why:"Two ways to learn programming as if it were a game. A friendly way for designers to get comfortable with code.",
+  reto:"Spend fifteen minutes on each and keep going with the one you enjoyed more."},
  {t:"Type Garden", by:"type-garden.vercel.app", k:"Creative web", f:"Web", u:"https://type-garden.vercel.app/",
   why:"A typographic playground to get lost in for a while. Great for reconnecting with type as a material.",
   reto:"Make one composition and save it as your wallpaper for the rest of December."},
  {t:"Ladybug", by:"theladybug.app", k:"Project", f:"Web", u:"https://app.theladybug.app/home/",
-  why:"A project worth exploring for how it feels to use, from first screen to details.",
-  reto:"Go through its onboarding and note three decisions you'd copy."},
- {t:"Meshtimes", by:"YouTube", k:"Video", f:"YouTube", u:"https://www.youtube.com/results?search_query=meshtimes",
+  why:"A project worth exploring for how it feels to use, from the first screen to the details.",
+  reto:"Go through it as a new user and note three decisions you'd copy."},
+ {t:"Meshtimes", by:"YouTube", k:"Video", f:"YouTube", u:"https://www.youtube.com/@meshtimes",
   why:"A YouTube channel I recommend. Perfect for a cosy December evening.",
   reto:"Watch one video and write down one idea you can use at work next week."},
  {t:"Pear", by:"pear.no", k:"Creative web", f:"Web", u:"https://pear.no/",
   why:"One of the most creative websites I know. Look at how it uses layout, motion and type to say who they are.",
   reto:"Take a screenshot of the moment that surprised you most and explain why it works."},
- {t:"GeoKash", by:"geokash.com", k:"Project", f:"Web", u:"https://geokash.com/",
-  why:"A project that inspires me. A good reminder of how far a clear idea and good execution can go.",
-  reto:"Write down what you think the core idea of the product is in one sentence."},
- {t:"Queens Journal", by:"queensjournal.app", k:"Project", f:"Web", u:"https://queensjournal.app/",
-  why:"Another project I find inspiring. Look at the details: brand, tone and how it talks to its users.",
-  reto:"Describe its personality in three words, then do the same for your own product."},
+ {t:"Projects that inspire me", by:"GeoKash & Queens Journal", k:"Projects", f:"Web", u:[{n:"GeoKash",u:"https://geokash.com/"},{n:"Queens Journal",u:"https://queensjournal.app/"}],
+  why:"Two projects I keep coming back to. Good reminders of how far a clear idea, a strong brand and careful execution can go.",
+  reto:"Describe each one's personality in three words, then do the same for your own product."},
  {t:"Managing icon component sizes", by:"Alice Packard", k:"Article", f:"Web", u:"https://www.alicepackarddesign.com/blog/managing-icon-component-sizes",
-  why:"A practical article on how to handle icon component sizes in Figma. The kind of detail that keeps a library clean.",
+  why:"A practical article on handling icon component sizes in Figma. The kind of detail that keeps a library clean.",
   reto:"Review how your icon components handle sizes and fix one inconsistency."},
  {t:"Frontier Design", by:"Contra Labs", k:"Inspiration", f:"Web", u:"https://contralabs.com/frontierdesign/",
-  why:"The last door looks ahead: a look at design at the frontier, for starting the new year with fresh ideas.",
-  reto:"Write down three things you want to try as a designer in 2027."}
+  why:"A look at design at the frontier, to keep fresh ideas coming as the year closes.",
+  reto:"Write down three things you want to try as a designer in 2027."},
+ ...Array.from({length:7},()=>({t:"Still being stitched", by:"Coming soon", k:"Surprise", f:"Soon", u:"", soon:true,
+  why:"This door is still being embroidered. Come back soon to see what's inside.",
+  reto:"While you wait, revisit one of the earlier doors you liked most."}))
 ];
 const WORDS=["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four"];
 const TEX=Array.from({length:24},(_,i)=>[6,11,16,21,24].includes(i+1)?"klein":"linen");
@@ -461,7 +443,7 @@ function dots(name,cls="motif"){
   g.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==="1")c+=`<circle cx="${x+.5}" cy="${y+.5}" r=".36"/>`}));
   return `<svg class="${cls}" viewBox="0 0 ${g[0].length} ${g.length}" fill="currentColor" aria-hidden="true">${c}</svg>`;
 }
-const DOOR_MOTIF={3:"heart",6:"spark",9:"tulip",11:"key",7:"flower",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
+const DOOR_MOTIF={6:"spark",9:"tulip",11:"key",3:"flower",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
 /* 5x7 cross-stitch digits */
 const GLYPH={
  "0":["01110","10001","10011","10101","11001","10001","01110"],
@@ -591,7 +573,7 @@ function burst(el){
 
 
 /* ---------- Color memory game ---------- */
-const GAME_DAY=7, ROUNDS=5, MEMO=3;
+const GAME_DAY=3, ROUNDS=5, MEMO=3;
 const G={round:0,scores:[],target:null,guess:{h:180,s:50,b:70},timer:null};
 function hsb2rgb(h,s,b){s/=100;b/=100;const k=n=>(n+h/60)%6,f=n=>b*(1-s*Math.max(0,Math.min(k(n),4-k(n),1)));return[f(5),f(3),f(1)].map(v=>Math.round(v*255))}
 const css=c=>{const[r,g,b]=hsb2rgb(c.h,c.s,c.b);return`rgb(${r},${g},${b})`};
@@ -680,7 +662,7 @@ function openDialog(d){
     ?r.u.map(l=>`<a class="btn onk" href="${l.u}" target="_blank" rel="noopener">${l.n} ↗</a>`).join("")
     :r.u
     ?`<a class="btn onk" href="${r.u}" target="_blank" rel="noopener">Open resource ↗</a><button class="btn ghost-w" id="copy">Copy link</button><span class="mono" style="word-break:break-all">${r.u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"").replace(/\?.*$/,"")}</span>`
-    :`<span class="mono">Play it below ↓</span>`;
+    :`<span class="mono">${r.soon?"Coming soon":"Play it below ↓"}</span>`;
   const c=$("copy");
   if(c) c.addEventListener("click",()=>{
     const p=navigator.clipboard?.writeText(r.u);
