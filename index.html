@@ -494,7 +494,8 @@ function dots(name,cls="motif"){
   g.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==="1")c+=`<circle cx="${x+.5}" cy="${y+.5}" r=".36"/>`}));
   return `<svg class="${cls}" viewBox="0 0 ${g[0].length} ${g.length}" fill="currentColor" aria-hidden="true">${c}</svg>`;
 }
-const DOOR_MOTIF={6:"spark",9:"tulip",11:"key",3:"flower",18:"key",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
+MOTIFS.tree=["0001000","0010100","0100010","0010100","0100010","1000001","1111111","0001000"];
+const DOOR_MOTIF={6:"tree",9:"tulip",11:"key",3:"flower",18:"key",14:"flower",16:"bow",19:"cross",21:"heart",24:"bow"};
 /* 5x7 cross-stitch digits */
 const GLYPH={
  "0":["01110","10001","10011","10101","11001","10001","01110"],
