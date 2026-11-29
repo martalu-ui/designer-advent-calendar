@@ -830,6 +830,16 @@ const LOCKED=[
   d=>`Shhh… door ${d} is still a surprise. Try one that's already open.`,
   d=>{const n=Math.ceil((new Date(YEAR,11,d)-new Date())/864e5);return `Only ${n} ${n===1?"sleep":"sleeps"} until door ${d}. Hum some <a href="${SONG}" target="_blank" rel="noopener">Mariah Carey</a> to make it go faster ♪`}
 ];
+LOCKED.push(
+  d=>`Trying to open door ${d} early? Okay, Grinch. 💚`,
+  d=>`You're giving Grinch energy. Door ${d} opens on December ${d}, not a minute before.`,
+  d=>`Too soon! Perfect excuse to watch Home Alone tonight and come back on December ${d}.`,
+  d=>`Door ${d} isn't ready yet. Tonight's homework: watch Elf.`,
+  d=>`Patience… Put on The Holiday with a blanket and come back on December ${d}.`,
+  d=>`Not yet! Love Actually runs over two hours. Watch it and the wait will feel shorter.`,
+  d=>`Still stitching door ${d}. Meanwhile, The Grinch is a classic for a reason.`
+);
+[2,4,6,8,10,12,14].forEach((v,i)=>{const it=LOCKED.splice(LOCKED.length-7+i,1)[0];LOCKED.splice(v,0,it)});
 let lockIdx=0;
 function lockedToast(d){const m=LOCKED[lockIdx%LOCKED.length](d);lockIdx++;toast(m,4500,true)}
 
