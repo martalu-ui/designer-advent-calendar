@@ -869,13 +869,27 @@ async function stitchTitle(){
   const K=getComputedStyle(document.documentElement).getPropertyValue("--klein").trim()||"#2839f4";
   const P=getComputedStyle(document.documentElement).getPropertyValue("--pink").trim()||"#ef86b4";
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++) if(on(x,y)) X(x,y,K,cell*0.42);
+  const text=document.createElement("canvas");text.width=cv.width;text.height=cv.height;text.getContext("2d").drawImage(cv,0,0);
   const spark=[[0,-2],[0,-1],[-2,0],[-1,0],[0,0],[1,0],[2,0],[0,1],[0,2]];
   const small=[[0,-1],[-1,0],[0,0],[1,0],[0,1]];
-  [[.02,.4,spark],[.97,.35,small],[.985,.75,spark],[.03,.8,small]].forEach(([fx,fy,sh])=>{
-    const cx=Math.round(fx*(cols-1)),cy=Math.round(fy*(rows-1));
-    if(sh.some(([a,b])=>on(cx+a,cy+b))) return;
-    sh.forEach(([a,b])=>{const x=cx+a,y=cy+b;if(x>=0&&y>=0&&x<cols&&y<rows)X(x,y,P,cell*0.3)});
-  });
+  const FRAMES=[
+    [[.02,.4,spark],[.97,.3,small],[.985,.78,spark],[.03,.85,small]],
+    [[.035,.8,spark],[.96,.15,spark],[.99,.6,small],[.012,.2,small]],
+    [[.025,.15,small],[.975,.85,spark],[.95,.45,small],[.015,.55,spark]]
+  ];
+  const drawFrame=i=>{
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(text,0,0);
+    c.setTransform(dpr,0,0,dpr,0,-y0*cell*dpr);c.lineCap="round";
+    FRAMES[i].forEach(([fx,fy,sh])=>{
+      const cx=Math.round(fx*(cols-1)),cy=y0+Math.round(fy*(hR-1));
+      if(sh.some(([a,b])=>on(cx+a,cy+b))) return;
+      sh.forEach(([a,b])=>{const x=cx+a,y=cy+b;if(x>=0&&y>=y0&&x<cols&&y<=y1)X(x,y,P,cell*0.3)});
+    });
+  };
+  clearInterval(window.__sparkT);drawFrame(0);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let fi=0;window.__sparkT=setInterval(()=>{fi=(fi+1)%FRAMES.length;drawFrame(fi)},520);
+  }
   cv.hidden=false;h1.classList.add("sr-only");
 }
 $("madeHeart").innerHTML=dots("heart");
