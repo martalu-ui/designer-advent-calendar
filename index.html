@@ -359,7 +359,7 @@ body{font-size:18px}
     <p class="lede">Twenty-four doors with the tools, games, portfolios and people I keep coming back to as a product designer. Each one comes with a small challenge.</p>
     <div class="bar">
       <div class="group"><span class="mono" id="count">00/24</span><div class="stitches" id="stitches" aria-hidden="true"></div></div>
-      <div class="group"><label class="mono" for="preview">Preview</label><button class="switch" id="preview" role="switch" aria-checked="false"></button><button class="btn small" id="reset">Reset</button></div>
+      <div class="group"><button class="btn small" id="reset">Reset</button></div>
     </div>
     <p id="status"></p>
     <span id="todayVal" hidden></span>
@@ -525,7 +525,7 @@ const store={
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 let opened=new Set(store.get("adv-opened",[]));
-let preview=!!store.get("adv-preview",false);
+const preview=false;
 const now=new Date();
 const unlockDate=d=>new Date(YEAR,11,d);
 const isUnlocked=d=>preview||now>=unlockDate(d);
@@ -577,17 +577,15 @@ function refresh(){
   const n=[...opened].filter(isUnlocked).length;
   $("count").textContent=`${pad(n)}/24`;
   $("stitches").innerHTML=R.map((_,i)=>`<i class="${opened.has(i+1)&&isUnlocked(i+1)?"on":""}"></i>`).join("");
-  $("preview").setAttribute("aria-checked",preview);
   const dec1=unlockDate(1);let msg,today;
   if(now<dec1){
     const days=Math.ceil((dec1-now)/864e5);
     today="November";
-    msg=`The first door opens on December 1, in ${days} ${days===1?"day":"days"}. Turn on preview to take a peek now.`;
+    msg=`The first door opens on December 1, in ${days} ${days===1?"day":"days"}.`;
   }else if(now.getFullYear()===YEAR&&now.getMonth()===11&&now.getDate()<=24){
     today=`Day ${pad(now.getDate())}`;
     msg=`Today is door ${now.getDate()}. Earlier doors stay open in case you missed one.`;
   }else{today="Complete";msg="Calendar complete. Happy 2027.";}
-  if(preview) msg="Preview is on: every door can be opened.";
   $("todayVal").textContent=today;$("status").textContent=msg;
 }
 
@@ -818,7 +816,6 @@ $("dlg").addEventListener("close",()=>clearInterval(G.timer));
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 $("prev").addEventListener("click",()=>{const d=has(-1);if(d)openDialog(d)});
 $("next").addEventListener("click",()=>{const d=has(1);if(d)openDialog(d)});
-$("preview").addEventListener("click",()=>{preview=!preview;store.set("adv-preview",preview);refresh()});
 $("reset").addEventListener("click",()=>{opened.clear();store.set("adv-opened",[]);refresh();toast("All doors are closed again")});
 
 
