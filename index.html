@@ -243,6 +243,12 @@ body{padding-block:56px 64px}
 .inside .ttl{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .door.open .flap{transform:rotateY(-70deg)}
 footer{justify-content:center;opacity:.75;font-size:10px}
+.made{margin:0;display:flex;justify-content:center;align-items:center;gap:8px;font-family:var(--f-serif);font-style:italic;font-size:17px;color:var(--klein)}
+.made-heart .motif{height:16px;vertical-align:middle}
+.made{flex-wrap:wrap;gap:6px;text-align:center}
+.made a{color:var(--klein);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+.made a:hover{color:var(--pink)}
+.made-sep{color:var(--pink)}
 @media (max-width:640px){
   body{padding-block:32px 48px}
   .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -356,7 +362,6 @@ body{font-size:18px}
   <header class="intro">
     <div class="title-row"><h1 id="titleText">Advent Calendar</h1><canvas id="titleStitch" aria-hidden="true" hidden></canvas><span class="motifs" id="hMotifs"></span></div>
     <p class="sub">Design inspiration, one stitch a day · December 2026</p>
-    <p class="lede">Twenty-four doors with the tools, games, portfolios and people I keep coming back to as a product designer. Each one comes with a small challenge.</p>
     <div class="bar">
       <div class="group"><span class="mono" id="count">00/24</span><div class="stitches" id="stitches" aria-hidden="true"></div></div>
       <div class="group"><button class="btn small" id="reset">Reset</button></div>
@@ -369,6 +374,7 @@ body{font-size:18px}
 
   <div class="divider" id="divider" aria-hidden="true"></div>
   <footer class="mono"><span>Opened doors are saved in this browser</span></footer>
+  <p class="made">Made with <span class="made-heart" id="madeHeart" role="img" aria-label="love"></span> by martalu <span class="made-sep">·</span> Contact: <a href="https://www.instagram.com/martalu.ui/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.linkedin.com/in/marta-cano-product/" target="_blank" rel="noopener">LinkedIn</a></p>
 </div>
 
 <dialog id="dlg" aria-labelledby="dTitle">
@@ -856,6 +862,7 @@ async function stitchTitle(){
   });
   cv.hidden=false;h1.classList.add("sr-only");
 }
+$("madeHeart").innerHTML=dots("heart");
 stitchTitle();
 let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(stitchTitle,200)});
 
