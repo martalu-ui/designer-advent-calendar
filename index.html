@@ -344,7 +344,7 @@ body{font-size:18px}
 
 /* ---------- Cross-stitched title ---------- */
 .title-row{width:100%}
-#titleStitch{display:block;width:100%;max-width:640px;height:auto}
+#titleStitch{display:block;width:100%;max-width:520px;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
@@ -822,16 +822,16 @@ async function stitchTitle(){
   const cv=$("titleStitch"),h1=$("titleText");
   try{ await document.fonts.load('100px "Pinyon Script"'); }catch(e){}
   if(!document.fonts.check('100px "Pinyon Script"')) return;
-  const W=Math.min(cv.parentElement.clientWidth,640), cell=W<480?4:5;
-  const cols=Math.floor(W/cell), rows=Math.round(cols*0.46);
+  const W=Math.min(cv.parentElement.clientWidth,520), cell=W<440?2.6:3.2;
+  const cols=Math.floor(W/cell), rows=Math.round(cols*0.24);
   const off=document.createElement("canvas");off.width=cols;off.height=rows;
   const o=off.getContext("2d");
-  let f=rows*0.6; o.font=`${f}px "Pinyon Script"`;
-  const wid=Math.max(o.measureText("Advent").width,o.measureText("Calendar").width);
-  f=f*Math.min(1,(cols*0.8)/wid); o.font=`${f}px "Pinyon Script"`;
+  let f=rows*0.8; o.font=`${f}px "Pinyon Script"`;
+  const wid=o.measureText("Advent Calendar").width;
+  f=f*Math.min(1,(cols*0.86)/wid); o.font=`${f}px "Pinyon Script"`;
   o.fillStyle="#000";o.strokeStyle="#000";o.lineWidth=Math.max(.7,f*0.026);o.lineJoin="round";o.textBaseline="alphabetic";
-  const w1=o.measureText("Advent").width,w2=o.measureText("Calendar").width;
-  const L=[["Advent",cols*0.06,rows*0.47],["Calendar",cols-w2-cols*0.05,rows*0.9]];
+  const tw=o.measureText("Advent Calendar").width;
+  const L=[["Advent Calendar",(cols-tw)/2,rows*0.74]];
   L.forEach(([t,x,y])=>{o.fillText(t,x,y);o.strokeText(t,x,y)});
   const d=o.getImageData(0,0,cols,rows).data, on=(x,y)=>x>=0&&y>=0&&x<cols&&y<rows&&d[(y*cols+x)*4+3]>100;
   const dpr=window.devicePixelRatio||1;
@@ -842,10 +842,10 @@ async function stitchTitle(){
     c.beginPath();c.moveTo(x*cell+cell-p,y*cell+p);c.lineTo(x*cell+p,y*cell+cell-p);c.stroke();};
   const K=getComputedStyle(document.documentElement).getPropertyValue("--klein").trim()||"#2839f4";
   const P=getComputedStyle(document.documentElement).getPropertyValue("--pink").trim()||"#ef86b4";
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++) if(on(x,y)) X(x,y,K,cell*0.34);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++) if(on(x,y)) X(x,y,K,cell*0.42);
   const spark=[[0,-2],[0,-1],[-2,0],[-1,0],[0,0],[1,0],[2,0],[0,1],[0,2]];
   const small=[[0,-1],[-1,0],[0,0],[1,0],[0,1]];
-  [[.03,.12,spark],[.93,.1,small],[.8,.38,spark],[.02,.72,small],[.46,.55,small],[.97,.62,spark],[.25,.97,small]].forEach(([fx,fy,sh])=>{
+  [[.02,.3,spark],[.97,.25,small],[.985,.75,spark],[.03,.85,small],[.5,.08,small]].forEach(([fx,fy,sh])=>{
     const cx=Math.round(fx*(cols-1)),cy=Math.round(fy*(rows-1));
     if(sh.some(([a,b])=>on(cx+a,cy+b))) return;
     sh.forEach(([a,b])=>{const x=cx+a,y=cy+b;if(x>=0&&y>=0&&x<cols&&y<rows)X(x,y,P,cell*0.3)});
